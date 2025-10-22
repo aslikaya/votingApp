@@ -48,7 +48,7 @@ contract VotingContract {
     }
 
     function createProposal(string memory _description, uint256 _duration) public onlyApprovedProposer returns(uint256) {
-        uint _endTime = block.timestamp + _duration;
+        uint256 _endTime = block.timestamp + _duration;
         Proposal memory newProposal = Proposal({
             description: _description,
             yesVotes: 0,
@@ -86,7 +86,7 @@ contract VotingContract {
         require(_proposalId < proposals.length, "Proposal does not exist");
         Proposal storage proposal = proposals[_proposalId];
         require(proposal.active, "Proposal is not active");
-        require(block.timestamp <= proposal.endTime, "Voting ongoing");
+        require(block.timestamp >= proposal.endTime, "Voting ongoing");
 
         proposal.active = false;
         proposal.approved = proposal.yesVotes > proposal.noVotes;
@@ -101,7 +101,7 @@ contract VotingContract {
         uint256 endTime,
         bool approved
     ) {
-        require(_proposalId < proposals.length - 1, "Proposal does not exist");
+        require(_proposalId < proposals.length, "Proposal does not exist");
         Proposal storage proposal = proposals[_proposalId];
         return(
             proposal.description,
