@@ -1,4 +1,4 @@
-import { useReadContract } from 'wagmi';
+import { useReadContract, useReadContracts } from 'wagmi';
 import { VOTING_CONTRACT_ABI } from '../contracts/votingContractABI';
 import { Proposal } from '@/types';
 import { Address } from 'viem';
@@ -34,7 +34,8 @@ export function useProposal(proposalId: bigint) {
 }
 
 export function useProposals() {
-  const { data: count } = useReadContract({
+  // First get the count
+  const { data: count, isLoading: isCountLoading } = useReadContract({
     address: CONTRACT_ADDRESS,
     abi: VOTING_CONTRACT_ABI,
     functionName: 'getProposalCount',
@@ -42,19 +43,44 @@ export function useProposals() {
 
   const proposalCount = count ? Number(count) : 0;
 
-  // Fetch all proposals
-  const proposals: (Proposal | undefined)[] = [];
+  // Build contracts array for batch read
+  const contracts = Array.from({ length: proposalCount }, (_, i) => ({
+    address: CONTRACT_ADDRESS,
+    abi: VOTING_CONTRACT_ABI,
+    functionName: 'getProposal' as const,
+    args: [BigInt(i)],
+  }));
 
-  for (let i = 0; i < proposalCount; i++) {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const { proposal } = useProposal(BigInt(i));
-    proposals.push(proposal);
-  }
+  // Batch read all proposals at once
+  const { data: proposalsData, isLoading: isProposalsLoading } = useReadContracts({
+    contracts,
+  });
+
+  // Transform data to Proposal objects
+  const proposals: Proposal[] = proposalsData
+    ? proposalsData
+        .map((result, index) => {
+          if (result.status === 'success' && result.result) {
+            const data = result.result as [string, bigint, bigint, boolean, bigint, boolean];
+            return {
+              id: index,
+              description: data[0],
+              yesVotes: data[1],
+              noVotes: data[2],
+              active: data[3],
+              endTime: data[4],
+              approved: data[5],
+            };
+          }
+          return null;
+        })
+        .filter((p): p is Proposal => p !== null)
+    : [];
 
   return {
-    proposals: proposals.filter((p): p is Proposal => p !== undefined),
+    proposals,
     proposalCount,
-    isLoading: proposals.some((p) => p === undefined),
+    isLoading: isCountLoading || isProposalsLoading,
   };
 }
 
