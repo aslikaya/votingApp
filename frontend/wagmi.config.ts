@@ -7,7 +7,6 @@ export const config = createConfig({
     connectors: [
         coinbaseWallet({
             appName: process.env.NEXT_PUBLIC_ONCHAINKIT_APP_NAME,
-            preference: 'smartWalletOnly',
         }),
         metaMask({
             dappMetadata: {
