@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import "forge-std/Test.sol";
-import "../src/VotingContract.sol";
+import {Test} from "forge-std/Test.sol";
+import {VotingContract} from "../src/VotingContract.sol";
 
 /// @title Tests for VotingContract getter functions and integration scenarios
 contract VotingContractGettersTest is Test {
@@ -336,6 +336,7 @@ contract VotingContractGettersTest is Test {
 
         uint256 voterCount = 100;
         for (uint256 i = 0; i < voterCount; i++) {
+            // Safe: i + 1000 is always less than 2^160
             address voter = address(uint160(i + 1000));
             vm.prank(voter);
             votingContract.vote(0, i % 3 != 0); // 2/3 yes votes

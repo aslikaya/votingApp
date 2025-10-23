@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import "forge-std/Test.sol";
-import "../src/VotingContract.sol";
+import {Test} from "forge-std/Test.sol";
+import {VotingContract} from "../src/VotingContract.sol";
 
 /// @title Tests for VotingContract voting functionality
 contract VotingContractVotingTest is Test {
@@ -235,6 +235,7 @@ contract VotingContractVotingTest is Test {
 
         uint256 voterCount = 50;
         for (uint256 i = 0; i < voterCount; i++) {
+            // Safe: i + 1000 is always less than 2^160
             address voter = address(uint160(i + 1000));
             vm.prank(voter);
             votingContract.vote(0, i % 2 == 0); // Alternate yes/no votes

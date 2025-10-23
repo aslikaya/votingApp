@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import "forge-std/Test.sol";
-import "../src/VotingContract.sol";
+import {Test} from "forge-std/Test.sol";
+import {VotingContract} from "../src/VotingContract.sol";
 
 /// @title Tests for VotingContract proposal creation
 contract VotingContractProposalTest is Test {
