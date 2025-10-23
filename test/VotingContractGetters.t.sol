@@ -37,14 +37,8 @@ contract VotingContractGettersTest is Test {
     function test_GetProposalReturnsCorrectDataForNewProposal() public {
         createProposal("My Proposal", 7 days);
 
-        (
-            string memory description,
-            uint256 yesVotes,
-            uint256 noVotes,
-            bool active,
-            uint256 endTime,
-            bool approved
-        ) = votingContract.getProposal(0);
+        (string memory description, uint256 yesVotes, uint256 noVotes, bool active, uint256 endTime, bool approved) =
+            votingContract.getProposal(0);
 
         assertEq(description, "My Proposal");
         assertEq(yesVotes, 0);
@@ -64,7 +58,7 @@ contract VotingContractGettersTest is Test {
         vm.prank(voter2);
         votingContract.vote(0, false);
 
-        (, uint256 yesVotes, uint256 noVotes, , , ) = votingContract.getProposal(0);
+        (, uint256 yesVotes, uint256 noVotes,,,) = votingContract.getProposal(0);
 
         assertEq(yesVotes, 1);
         assertEq(noVotes, 1);
@@ -80,7 +74,7 @@ contract VotingContractGettersTest is Test {
         vm.warp(block.timestamp + 1 days + 1);
         votingContract.closeProposal(0);
 
-        (, , , bool active, , bool approved) = votingContract.getProposal(0);
+        (,,, bool active,, bool approved) = votingContract.getProposal(0);
 
         assertFalse(active);
         assertTrue(approved);
@@ -92,9 +86,9 @@ contract VotingContractGettersTest is Test {
         createProposal("Proposal 2", 2 days);
         createProposal("Proposal 3", 3 days);
 
-        (string memory desc0, , , , uint256 end0, ) = votingContract.getProposal(0);
-        (string memory desc1, , , , uint256 end1, ) = votingContract.getProposal(1);
-        (string memory desc2, , , , uint256 end2, ) = votingContract.getProposal(2);
+        (string memory desc0,,,, uint256 end0,) = votingContract.getProposal(0);
+        (string memory desc1,,,, uint256 end1,) = votingContract.getProposal(1);
+        (string memory desc2,,,, uint256 end2,) = votingContract.getProposal(2);
 
         assertEq(desc0, "Proposal 1");
         assertEq(desc1, "Proposal 2");
@@ -285,14 +279,8 @@ contract VotingContractGettersTest is Test {
         votingContract.closeProposal(proposalId);
 
         // Verify final state
-        (
-            string memory description,
-            uint256 yesVotes,
-            uint256 noVotes,
-            bool active,
-            ,
-            bool approved
-        ) = votingContract.getProposal(proposalId);
+        (string memory description, uint256 yesVotes, uint256 noVotes, bool active,, bool approved) =
+            votingContract.getProposal(proposalId);
 
         assertEq(description, "Complete Test");
         assertEq(yesVotes, 1);
@@ -320,9 +308,9 @@ contract VotingContractGettersTest is Test {
         createProposal("Empty Proposal", 2 days);
 
         // Verify states
-        (, , , bool active0, , ) = votingContract.getProposal(0);
-        (, , , bool active1, , bool approved1) = votingContract.getProposal(1);
-        (, , , bool active2, , ) = votingContract.getProposal(2);
+        (,,, bool active0,,) = votingContract.getProposal(0);
+        (,,, bool active1,, bool approved1) = votingContract.getProposal(1);
+        (,,, bool active2,,) = votingContract.getProposal(2);
 
         assertTrue(active0);
         assertFalse(active1);
@@ -342,7 +330,7 @@ contract VotingContractGettersTest is Test {
             votingContract.vote(0, i % 3 != 0); // 2/3 yes votes
         }
 
-        (, uint256 yesVotes, uint256 noVotes, , , ) = votingContract.getProposal(0);
+        (, uint256 yesVotes, uint256 noVotes,,,) = votingContract.getProposal(0);
         assertEq(yesVotes + noVotes, voterCount);
         assertEq(yesVotes, 66); // i % 3 != 0: indices 0,3,6... vote NO (34 votes), rest vote YES (66 votes)
         assertEq(noVotes, 34);
@@ -353,13 +341,13 @@ contract VotingContractGettersTest is Test {
         createProposal("Time Test", 1 days);
         uint256 creationTime = block.timestamp;
 
-        (, , , , uint256 endTime1, ) = votingContract.getProposal(0);
+        (,,,, uint256 endTime1,) = votingContract.getProposal(0);
 
         vm.warp(block.timestamp + 12 hours);
-        (, , , , uint256 endTime2, ) = votingContract.getProposal(0);
+        (,,,, uint256 endTime2,) = votingContract.getProposal(0);
 
         vm.warp(block.timestamp + 12 hours);
-        (, , , , uint256 endTime3, ) = votingContract.getProposal(0);
+        (,,,, uint256 endTime3,) = votingContract.getProposal(0);
 
         // End time should not change
         assertEq(endTime1, creationTime + 1 days);
@@ -391,14 +379,8 @@ contract VotingContractGettersTest is Test {
         vm.prank(voter2);
         votingContract.vote(0, false);
 
-        (
-            string memory description,
-            uint256 yesVotes,
-            uint256 noVotes,
-            bool active,
-            uint256 endTime,
-            bool approved
-        ) = votingContract.getProposal(0);
+        (string memory description, uint256 yesVotes, uint256 noVotes, bool active, uint256 endTime, bool approved) =
+            votingContract.getProposal(0);
 
         // Verify all fields are consistent
         assertEq(description, "Structure Test");
@@ -418,13 +400,13 @@ contract VotingContractGettersTest is Test {
     function test_ProposalWithOneSecondDuration() public {
         createProposal("Quick Proposal", 1);
 
-        (, , , , uint256 endTime, ) = votingContract.getProposal(0);
+        (,,,, uint256 endTime,) = votingContract.getProposal(0);
         assertEq(endTime, block.timestamp + 1);
 
         vm.warp(block.timestamp + 1);
         votingContract.closeProposal(0);
 
-        (, , , bool active, , ) = votingContract.getProposal(0);
+        (,,, bool active,,) = votingContract.getProposal(0);
         assertFalse(active);
     }
 
@@ -433,17 +415,14 @@ contract VotingContractGettersTest is Test {
         uint256 proposalCount = 15;
 
         for (uint256 i = 0; i < proposalCount; i++) {
-            createProposal(
-                string(abi.encodePacked("Proposal ", vm.toString(i))),
-                (i + 1) * 1 days
-            );
+            createProposal(string(abi.encodePacked("Proposal ", vm.toString(i))), (i + 1) * 1 days);
         }
 
         assertEq(votingContract.getProposalCount(), proposalCount);
 
         // Verify each proposal is unique and correct
         for (uint256 i = 0; i < proposalCount; i++) {
-            (string memory description, , , , uint256 endTime, ) = votingContract.getProposal(i);
+            (string memory description,,,, uint256 endTime,) = votingContract.getProposal(i);
             assertEq(description, string(abi.encodePacked("Proposal ", vm.toString(i))));
             assertEq(endTime, block.timestamp + (i + 1) * 1 days);
         }

@@ -50,7 +50,7 @@ contract VotingContractVotingTest is Test {
         vm.prank(voter1);
         votingContract.vote(0, true);
 
-        (, uint256 yesVotes, , , , ) = votingContract.getProposal(0);
+        (, uint256 yesVotes,,,,) = votingContract.getProposal(0);
         assertEq(yesVotes, 1);
     }
 
@@ -61,7 +61,7 @@ contract VotingContractVotingTest is Test {
         vm.prank(voter1);
         votingContract.vote(0, false);
 
-        (, , uint256 noVotes, , , ) = votingContract.getProposal(0);
+        (,, uint256 noVotes,,,) = votingContract.getProposal(0);
         assertEq(noVotes, 1);
     }
 
@@ -89,7 +89,7 @@ contract VotingContractVotingTest is Test {
         vm.prank(voter3);
         votingContract.vote(0, false);
 
-        (, uint256 yesVotes, uint256 noVotes, , , ) = votingContract.getProposal(0);
+        (, uint256 yesVotes, uint256 noVotes,,,) = votingContract.getProposal(0);
         assertEq(yesVotes, 2);
         assertEq(noVotes, 1);
     }
@@ -203,8 +203,8 @@ contract VotingContractVotingTest is Test {
         assertTrue(votingContract.hasVoted(0, voter1));
         assertTrue(votingContract.hasVoted(1, voter1));
 
-        (, uint256 yesVotes0, uint256 noVotes0, , , ) = votingContract.getProposal(0);
-        (, uint256 yesVotes1, uint256 noVotes1, , , ) = votingContract.getProposal(1);
+        (, uint256 yesVotes0, uint256 noVotes0,,,) = votingContract.getProposal(0);
+        (, uint256 yesVotes1, uint256 noVotes1,,,) = votingContract.getProposal(1);
 
         assertEq(yesVotes0, 1);
         assertEq(noVotes0, 0);
@@ -241,7 +241,7 @@ contract VotingContractVotingTest is Test {
             votingContract.vote(0, i % 2 == 0); // Alternate yes/no votes
         }
 
-        (, uint256 yesVotes, uint256 noVotes, , , ) = votingContract.getProposal(0);
+        (, uint256 yesVotes, uint256 noVotes,,,) = votingContract.getProposal(0);
         assertEq(yesVotes, 25);
         assertEq(noVotes, 25);
     }
@@ -262,7 +262,7 @@ contract VotingContractVotingTest is Test {
         votingContract.vote(proposalId, true);
         vm.stopPrank();
 
-        (, uint256 yesVotes, , , , ) = votingContract.getProposal(proposalId);
+        (, uint256 yesVotes,,,,) = votingContract.getProposal(proposalId);
         assertEq(yesVotes, 1);
     }
 
@@ -279,7 +279,7 @@ contract VotingContractVotingTest is Test {
         vm.prank(voter3);
         votingContract.vote(0, true);
 
-        (, uint256 yesVotes, uint256 noVotes, , , ) = votingContract.getProposal(0);
+        (, uint256 yesVotes, uint256 noVotes,,,) = votingContract.getProposal(0);
         assertEq(yesVotes, 3);
         assertEq(noVotes, 0);
     }
@@ -297,7 +297,7 @@ contract VotingContractVotingTest is Test {
         vm.prank(voter3);
         votingContract.vote(0, false);
 
-        (, uint256 yesVotes, uint256 noVotes, , , ) = votingContract.getProposal(0);
+        (, uint256 yesVotes, uint256 noVotes,,,) = votingContract.getProposal(0);
         assertEq(yesVotes, 0);
         assertEq(noVotes, 3);
     }
@@ -309,7 +309,7 @@ contract VotingContractVotingTest is Test {
         vm.prank(voter1);
         votingContract.vote(0, true);
 
-        (, uint256 yesVotes, uint256 noVotes, , , ) = votingContract.getProposal(0);
+        (, uint256 yesVotes, uint256 noVotes,,,) = votingContract.getProposal(0);
         assertEq(yesVotes, 1);
         assertEq(noVotes, 0);
     }

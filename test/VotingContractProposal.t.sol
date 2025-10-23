@@ -96,14 +96,8 @@ contract VotingContractProposalTest is Test {
         vm.prank(proposer1);
         votingContract.createProposal("Test Proposal", 1 days);
 
-        (
-            string memory description,
-            uint256 yesVotes,
-            uint256 noVotes,
-            bool active,
-            uint256 endTime,
-            bool approved
-        ) = votingContract.getProposal(0);
+        (string memory description, uint256 yesVotes, uint256 noVotes, bool active, uint256 endTime, bool approved) =
+            votingContract.getProposal(0);
 
         assertEq(description, "Test Proposal");
         assertEq(yesVotes, 0);
@@ -120,7 +114,7 @@ contract VotingContractProposalTest is Test {
         vm.prank(proposer1);
         uint256 proposalId = votingContract.createProposal("Instant Proposal", 0);
 
-        (, , , , uint256 endTime, ) = votingContract.getProposal(proposalId);
+        (,,,, uint256 endTime,) = votingContract.getProposal(proposalId);
         assertEq(endTime, block.timestamp);
     }
 
@@ -131,7 +125,7 @@ contract VotingContractProposalTest is Test {
         vm.prank(proposer1);
         uint256 proposalId = votingContract.createProposal("Long Proposal", 365 days);
 
-        (, , , , uint256 endTime, ) = votingContract.getProposal(proposalId);
+        (,,,, uint256 endTime,) = votingContract.getProposal(proposalId);
         assertEq(endTime, block.timestamp + 365 days);
     }
 
@@ -142,7 +136,7 @@ contract VotingContractProposalTest is Test {
         vm.prank(proposer1);
         uint256 proposalId = votingContract.createProposal("", 1 days);
 
-        (string memory description, , , , , ) = votingContract.getProposal(proposalId);
+        (string memory description,,,,,) = votingContract.getProposal(proposalId);
         assertEq(description, "");
     }
 
@@ -150,12 +144,13 @@ contract VotingContractProposalTest is Test {
     function test_ProposalWithLongDescription() public {
         votingContract.approveProposer(proposer1);
 
-        string memory longDesc = "This is a very long description that contains many words and characters to test if the contract can handle long strings properly without any issues or errors occurring during the storage or retrieval of the proposal data from the blockchain";
+        string memory longDesc =
+            "This is a very long description that contains many words and characters to test if the contract can handle long strings properly without any issues or errors occurring during the storage or retrieval of the proposal data from the blockchain";
 
         vm.prank(proposer1);
         uint256 proposalId = votingContract.createProposal(longDesc, 1 days);
 
-        (string memory description, , , , , ) = votingContract.getProposal(proposalId);
+        (string memory description,,,,,) = votingContract.getProposal(proposalId);
         assertEq(description, longDesc);
     }
 
@@ -199,7 +194,7 @@ contract VotingContractProposalTest is Test {
         vm.prank(proposer1);
         votingContract.createProposal("Time Test", duration);
 
-        (, , , , uint256 endTime, ) = votingContract.getProposal(0);
+        (,,,, uint256 endTime,) = votingContract.getProposal(0);
         assertEq(endTime, beforeTimestamp + duration);
     }
 
@@ -209,13 +204,13 @@ contract VotingContractProposalTest is Test {
 
         vm.prank(proposer1);
         votingContract.createProposal("Proposal 1", 1 days);
-        (, , , , uint256 endTime1, ) = votingContract.getProposal(0);
+        (,,,, uint256 endTime1,) = votingContract.getProposal(0);
 
         vm.warp(block.timestamp + 100);
 
         vm.prank(proposer1);
         votingContract.createProposal("Proposal 2", 1 days);
-        (, , , , uint256 endTime2, ) = votingContract.getProposal(1);
+        (,,,, uint256 endTime2,) = votingContract.getProposal(1);
 
         assertEq(endTime2 - endTime1, 100);
     }

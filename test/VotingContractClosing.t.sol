@@ -42,7 +42,7 @@ contract VotingContractClosingTest is Test {
         vm.warp(block.timestamp + 1 days + 1);
         votingContract.closeProposal(0);
 
-        (, , , bool active, , ) = votingContract.getProposal(0);
+        (,,, bool active,,) = votingContract.getProposal(0);
         assertFalse(active);
     }
 
@@ -62,7 +62,7 @@ contract VotingContractClosingTest is Test {
         vm.warp(block.timestamp + 1 days + 1);
         votingContract.closeProposal(0);
 
-        (, , , , , bool approved) = votingContract.getProposal(0);
+        (,,,,, bool approved) = votingContract.getProposal(0);
         assertTrue(approved);
     }
 
@@ -82,7 +82,7 @@ contract VotingContractClosingTest is Test {
         vm.warp(block.timestamp + 1 days + 1);
         votingContract.closeProposal(0);
 
-        (, , , , , bool approved) = votingContract.getProposal(0);
+        (,,,,, bool approved) = votingContract.getProposal(0);
         assertFalse(approved);
     }
 
@@ -99,7 +99,7 @@ contract VotingContractClosingTest is Test {
         vm.warp(block.timestamp + 1 days + 1);
         votingContract.closeProposal(0);
 
-        (, , , , , bool approved) = votingContract.getProposal(0);
+        (,,,,, bool approved) = votingContract.getProposal(0);
         assertFalse(approved);
     }
 
@@ -162,7 +162,7 @@ contract VotingContractClosingTest is Test {
         vm.warp(block.timestamp + 1 days + 1);
         votingContract.closeProposal(0);
 
-        (, uint256 yesVotes, uint256 noVotes, , , bool approved) = votingContract.getProposal(0);
+        (, uint256 yesVotes, uint256 noVotes,,, bool approved) = votingContract.getProposal(0);
         assertEq(yesVotes, 0);
         assertEq(noVotes, 0);
         assertFalse(approved);
@@ -177,7 +177,7 @@ contract VotingContractClosingTest is Test {
         vm.prank(unauthorized);
         votingContract.closeProposal(0);
 
-        (, , , bool active, , ) = votingContract.getProposal(0);
+        (,,, bool active,,) = votingContract.getProposal(0);
         assertFalse(active);
     }
 
@@ -189,7 +189,7 @@ contract VotingContractClosingTest is Test {
 
         votingContract.closeProposal(0);
 
-        (, , , bool active, , ) = votingContract.getProposal(0);
+        (,,, bool active,,) = votingContract.getProposal(0);
         assertFalse(active);
     }
 
@@ -203,7 +203,7 @@ contract VotingContractClosingTest is Test {
         vm.warp(block.timestamp + 1 days + 1);
         votingContract.closeProposal(0);
 
-        (, , , , , bool approved) = votingContract.getProposal(0);
+        (,,,,, bool approved) = votingContract.getProposal(0);
         assertTrue(approved);
     }
 
@@ -217,7 +217,7 @@ contract VotingContractClosingTest is Test {
         vm.warp(block.timestamp + 1 days + 1);
         votingContract.closeProposal(0);
 
-        (, , , , , bool approved) = votingContract.getProposal(0);
+        (,,,,, bool approved) = votingContract.getProposal(0);
         assertFalse(approved);
     }
 
@@ -236,8 +236,8 @@ contract VotingContractClosingTest is Test {
         vm.warp(block.timestamp + 1 days + 1);
         votingContract.closeProposal(0);
 
-        (, , , bool active0, , bool approved0) = votingContract.getProposal(0);
-        (, , , bool active1, , ) = votingContract.getProposal(1);
+        (,,, bool active0,, bool approved0) = votingContract.getProposal(0);
+        (,,, bool active1,,) = votingContract.getProposal(1);
 
         assertFalse(active0);
         assertTrue(approved0);
@@ -247,7 +247,7 @@ contract VotingContractClosingTest is Test {
         vm.warp(block.timestamp + 1 days);
         votingContract.closeProposal(1);
 
-        (, , , bool active1After, , bool approved1) = votingContract.getProposal(1);
+        (,,, bool active1After,, bool approved1) = votingContract.getProposal(1);
         assertFalse(active1After);
         assertFalse(approved1);
     }
@@ -260,7 +260,7 @@ contract VotingContractClosingTest is Test {
 
         votingContract.closeProposal(0);
 
-        (, , , bool active, , ) = votingContract.getProposal(0);
+        (,,, bool active,,) = votingContract.getProposal(0);
         assertFalse(active);
     }
 
@@ -274,7 +274,7 @@ contract VotingContractClosingTest is Test {
         vm.prank(proposer1);
         votingContract.closeProposal(0);
 
-        (, , , bool active, , ) = votingContract.getProposal(0);
+        (,,, bool active,,) = votingContract.getProposal(0);
         assertFalse(active);
     }
 
@@ -286,7 +286,7 @@ contract VotingContractClosingTest is Test {
 
         votingContract.closeProposal(0);
 
-        (, , , bool active, , ) = votingContract.getProposal(0);
+        (,,, bool active,,) = votingContract.getProposal(0);
         assertFalse(active);
     }
 
@@ -296,7 +296,7 @@ contract VotingContractClosingTest is Test {
 
         votingContract.closeProposal(0);
 
-        (, , , bool active, , ) = votingContract.getProposal(0);
+        (,,, bool active,,) = votingContract.getProposal(0);
         assertFalse(active);
     }
 
@@ -317,7 +317,7 @@ contract VotingContractClosingTest is Test {
         vm.warp(block.timestamp + 1 days + 1);
         votingContract.closeProposal(0);
 
-        (, uint256 yesVotes, uint256 noVotes, , , bool approved) = votingContract.getProposal(0);
+        (, uint256 yesVotes, uint256 noVotes,,, bool approved) = votingContract.getProposal(0);
         assertEq(yesVotes, 10);
         assertEq(noVotes, 1);
         assertTrue(approved);
@@ -334,24 +334,12 @@ contract VotingContractClosingTest is Test {
         votingContract.closeProposal(0);
 
         // Get state after closing
-        (
-            string memory desc1,
-            uint256 yes1,
-            uint256 no1,
-            bool active1,
-            uint256 end1,
-            bool approved1
-        ) = votingContract.getProposal(0);
+        (string memory desc1, uint256 yes1, uint256 no1, bool active1, uint256 end1, bool approved1) =
+            votingContract.getProposal(0);
 
         // Get state again
-        (
-            string memory desc2,
-            uint256 yes2,
-            uint256 no2,
-            bool active2,
-            uint256 end2,
-            bool approved2
-        ) = votingContract.getProposal(0);
+        (string memory desc2, uint256 yes2, uint256 no2, bool active2, uint256 end2, bool approved2) =
+            votingContract.getProposal(0);
 
         // Verify state hasn't changed
         assertEq(desc1, desc2);

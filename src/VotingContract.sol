@@ -27,7 +27,7 @@ contract VotingContract {
         isApprovedProposer[owner] = true;
     }
 
-    modifier onlyOwner {
+    modifier onlyOwner() {
         require(msg.sender == owner, "Not authorized");
         _;
     }
@@ -47,16 +47,14 @@ contract VotingContract {
         emit ProposerRemoved(_proposer);
     }
 
-    function createProposal(string memory _description, uint256 _duration) public onlyApprovedProposer returns(uint256) {
+    function createProposal(string memory _description, uint256 _duration)
+        public
+        onlyApprovedProposer
+        returns (uint256)
+    {
         uint256 _endTime = block.timestamp + _duration;
         Proposal memory newProposal = Proposal({
-            description: _description,
-            yesVotes: 0,
-            noVotes: 0,
-            active: true,
-            endTime: _endTime,
-            approved: false
-
+            description: _description, yesVotes: 0, noVotes: 0, active: true, endTime: _endTime, approved: false
         });
 
         proposals.push(newProposal);
@@ -73,7 +71,7 @@ contract VotingContract {
         require(!hasVoted[_proposalId][msg.sender], "Already voted");
 
         hasVoted[_proposalId][msg.sender] = true;
-        if(_vote) {
+        if (_vote) {
             proposal.yesVotes++;
         } else {
             proposal.noVotes++;
@@ -93,17 +91,21 @@ contract VotingContract {
         emit ProposalClosed(_proposalId, proposal.approved);
     }
 
-    function getProposal(uint256 _proposalId) public view returns(
-        string memory description,
-        uint256 yesVotes,
-        uint256 noVotes,
-        bool active,
-        uint256 endTime,
-        bool approved
-    ) {
+    function getProposal(uint256 _proposalId)
+        public
+        view
+        returns (
+            string memory description,
+            uint256 yesVotes,
+            uint256 noVotes,
+            bool active,
+            uint256 endTime,
+            bool approved
+        )
+    {
         require(_proposalId < proposals.length, "Proposal does not exist");
         Proposal storage proposal = proposals[_proposalId];
-        return(
+        return (
             proposal.description,
             proposal.yesVotes,
             proposal.noVotes,
@@ -113,8 +115,7 @@ contract VotingContract {
         );
     }
 
-    function getProposalCount() public view returns(uint256) {
+    function getProposalCount() public view returns (uint256) {
         return proposals.length;
     }
-
 }
